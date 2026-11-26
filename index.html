@@ -93,11 +93,19 @@ nav{position:sticky;top:12px;z-index:30;margin:12px auto 0;width:min(1140px,calc
 .fivewrap{position:relative;display:inline-block;margin:0 0 10px}
 .bin{position:absolute;left:50%;top:50%;transform:translate(-8%,-58%);margin:0;font:600 clamp(10px,1.7vw,17px)/1.05 var(--mono);color:var(--sky);opacity:.32;white-space:pre;z-index:-1;user-select:none;pointer-events:none}
 .five{all:unset;cursor:pointer;display:block;font:900 clamp(180px,34vw,380px)/.82 Unbounded,sans-serif;color:var(--coral);text-shadow:0 18px 0 var(--coral2),0 30px 60px rgba(255,107,87,.35);user-select:none;transition:transform .15s}
+.five{position:relative;-webkit-tap-highlight-color:transparent;will-change:transform}
 .five:hover{transform:rotate(-3deg) scale(1.02)}
-.five:active{transform:scale(.96)}
+.five:active{transform:scale(.97);transition-duration:.06s}
 .five:focus-visible{outline:3px solid var(--blue2);outline-offset:6px;border-radius:12px}
-.five.glitch{animation:glitch .45s steps(2) 1;text-shadow:-6px 0 var(--sky),6px 0 var(--butter),0 18px 0 var(--coral2)}
-@keyframes glitch{0%{clip-path:inset(0 0 60% 0);transform:translate(-4px)}25%{clip-path:inset(40% 0 20% 0);transform:translate(5px)}50%{clip-path:inset(10% 0 50% 0);transform:translate(-3px)}75%{clip-path:inset(60% 0 0 0);transform:translate(3px)}100%{clip-path:inset(0);transform:none}}
+/* glitch = two coloured copies slicing across the 5; the real glyph is never clipped or moved */
+.five:before,.five:after{content:"5";position:absolute;inset:0;text-shadow:none;opacity:0;pointer-events:none}
+.five:before{color:var(--sky)}.five:after{color:var(--butter)}
+.five.glitch:before{animation:gl1 .5s steps(5,end) 1}
+.five.glitch:after{animation:gl2 .5s steps(5,end) 1}
+@keyframes gl1{0%{opacity:.85;clip-path:inset(12% 0 70% 0);translate:-7px 0}40%{opacity:.85;clip-path:inset(52% 0 30% 0);translate:6px 0}80%{opacity:.85;clip-path:inset(78% 0 8% 0);translate:-4px 0}100%{opacity:0}}
+@keyframes gl2{0%{opacity:.8;clip-path:inset(62% 0 22% 0);translate:6px 0}40%{opacity:.8;clip-path:inset(24% 0 60% 0);translate:-5px 0}80%{opacity:.8;clip-path:inset(4% 0 84% 0);translate:4px 0}100%{opacity:0}}
+.five.pop{animation:pop5 .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop5{40%{scale:1.06}}
 .kicker{color:var(--sky);font:600 14px var(--mono);margin:0 0 12px}
 .hero h1{font-size:clamp(34px,6vw,64px);font-weight:900}
 .hero h1 span{color:var(--butter)}
@@ -507,6 +515,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const toast = msg => {
     const host = document.querySelector('dialog[open]') || document.body;
+    document.querySelectorAll('.toast').forEach(o => o.remove()); // replace, don't stack
     const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; host.appendChild(t);
     setTimeout(() => t.classList.add('out'), 2600); setTimeout(() => t.remove(), 3000);
   };
@@ -722,11 +731,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- hero 5: glitch + confetti + achievement ---------- */
   const five = $('five'); let fiveClicks = 0;
-  const glitch = () => { if (calm) return; five.classList.remove('glitch'); void five.offsetWidth; five.classList.add('glitch'); };
+  // glitch at most once per 1.2s, and never restart it mid-animation (that was the flicker)
+  let lastGlitch = 0;
+  const glitch = () => {
+    const now = performance.now();
+    if (calm || now - lastGlitch < 1200) return;
+    lastGlitch = now; five.classList.add('glitch');
+  };
+  five.addEventListener('animationend', e => { if (e.animationName === 'gl2') five.classList.remove('glitch'); if (e.animationName === 'pop5') five.classList.remove('pop'); });
   five.addEventListener('mouseenter', glitch);
   five.addEventListener('click', e => {
     const r = five.getBoundingClientRect();
-    party(60, e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2); glitch();
+    party(60, e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2);
+    if (!calm && !five.classList.contains('pop')) five.classList.add('pop');
     if (++fiveClicks === 5) { toast('🏆 achievement unlocked: HIGH FIVE'); party(240); }
     else if (fiveClicks < 5) toast(`${5 - fiveClicks} more…`);
   });
