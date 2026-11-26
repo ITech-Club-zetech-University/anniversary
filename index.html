@@ -213,7 +213,8 @@ nav{position:sticky;top:12px;z-index:30;margin:12px auto 0;width:min(1140px,calc
 .chip[aria-pressed=true]{color:#1a0d0a;background:var(--butter)}
 .chip:focus-visible{outline:3px solid var(--blue2)}
 .gbar .sp{margin-left:auto}
-.masonry{columns:4 220px;column-gap:12px}
+.masonry{columns:4 150px;column-gap:12px}
+@media(max-width:560px){.masonry{column-gap:8px}.tile{margin-bottom:8px}.log li{padding-left:56px}.log li.side{padding-left:72px}}
 .tile{all:unset;cursor:zoom-in;display:block;width:100%;margin:0 0 12px;break-inside:avoid;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,var(--card),var(--card2));position:relative;transition:opacity .5s,transform .5s}
 .tile.pre{opacity:0;transform:translateY(18px)}
 .tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}

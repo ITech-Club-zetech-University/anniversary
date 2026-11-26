@@ -64,7 +64,7 @@
   // rAF loop with clamped delta (pauses naturally when the tab is hidden)
   const loop = fn => {
     let last = performance.now(), id = 0, on = true;
-    const f = t => { if (!on) return; const dt = Math.min(.05, (t - last) / 1000); last = t; if (fn(dt) === false) return; id = requestAnimationFrame(f); };
+    const f = t => { if (!on) return; const dt = Math.max(0, Math.min(.05, (t - last) / 1000)); last = Math.max(last, t); if (fn(dt) === false) return; id = requestAnimationFrame(f); };
     id = requestAnimationFrame(f);
     return () => { on = false; cancelAnimationFrame(id); };
   };
@@ -158,7 +158,7 @@
       prev = v; paint(); A.textContent = acc();
       if (v === t) {
         doneChars += t.length; r++;
-        if (r >= rounds.length) { fin = true; clearInterval(tm); const min = (performance.now() - t0) / 60000, w = Math.round((doneChars / 5) / min); setTimeout(() => done(w, `${w} WPM · ${acc()}% accuracy`), 250); return; }
+        if (r >= rounds.length) { fin = true; clearInterval(tm); const min = Math.max(1 / 60, (performance.now() - t0) / 60000), w = Math.min(300, Math.round((doneChars / 5) / min)); setTimeout(() => done(w, `${w} WPM · ${acc()}% accuracy`), 250); return; }
         flash(stage, `round ${r + 1}!`); inp.value = ''; prev = ''; R.textContent = r + 1; paint();
       }
     });
@@ -213,7 +213,7 @@
     const tower = [{x:W * .2, w:W * .6}];
     let mv = {x:0, w:W * .6, dir:1}, speed = (api.reduced ? 120 : 170), cam = 0, perfect = 0, debris = [], over = false, fall = null;
     const yOf = i => H - 40 - (i + 1) * BH + cam;
-    const spawn = () => { const top = tower[tower.length - 1]; mv = {x:tower.length % 2 ? -top.w : W, w:top.w, dir:tower.length % 2 ? 1 : -1}; Nn.textContent = LAYERS[tower.length % LAYERS.length]; };
+    const spawn = () => { const top = tower[tower.length - 1]; mv = {x:tower.length % 2 ? 0 : W - top.w, w:top.w, dir:tower.length % 2 ? 1 : -1}; Nn.textContent = LAYERS[tower.length % LAYERS.length]; };
     const drop = () => {
       if (over) return;
       const top = tower[tower.length - 1], L = Math.max(mv.x, top.x), R = Math.min(mv.x + mv.w, top.x + top.w), ov = R - L;
@@ -232,7 +232,7 @@
     const label = (t, x, y, w) => { if (w < 46) return; ctx.fillStyle = 'rgba(15,23,42,.85)'; ctx.font = '600 12px "JetBrains Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, x + w / 2, y + BH / 2 + 1, w - 8); };
     const block = (x, y, w, c) => { ctx.fillStyle = '#050a16'; ctx.fillRect(x + 3, y + 3, w, BH - 2); ctx.fillStyle = c; ctx.fillRect(x, y, w, BH - 2); };
     return loop(dt => {
-      if (!over) { mv.x += mv.dir * speed * dt; if (mv.x + mv.w > W + 10 && mv.dir > 0) mv.dir = -1; if (mv.x < -10 && mv.dir < 0) mv.dir = 1; }
+      if (!over) { mv.x += mv.dir * speed * dt; if (mv.x + mv.w * .5 > W && mv.dir > 0) mv.dir = -1; if (mv.x + mv.w * .5 < 0 && mv.dir < 0) mv.dir = 1; }
       const want = Math.max(0, (tower.length - 10) * BH); cam += (want - cam) * Math.min(1, dt * 6);
       ctx.clearRect(0, 0, W, H);
       ctx.strokeStyle = 'rgba(125,211,252,.06)'; ctx.lineWidth = 1;
