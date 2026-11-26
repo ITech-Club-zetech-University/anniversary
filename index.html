@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iTech turns five</title>
+<link rel="artifact-thumbnail" href="og-image.jpg">
+<!-- ===== Link preview (WhatsApp, Telegram, X, LinkedIn) =====
+     WhatsApp needs ABSOLUTE urls. Change SITE_URL below (and in the script) to where you host this. -->
+<meta name="description" content="Zetech University iTech Club turns 5! Join the 5th anniversary and the launch of our new website — today, Friday 27 Nov, 3:00 PM EAT.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="iTech Club · Zetech University">
+<meta property="og:title" content="iTech turns five 🎉 The countdown is on">
+<meta property="og:description" content="5th anniversary + new website launch · Today, Fri 27 Nov, 3:00 PM EAT · Zetech University">
+<meta property="og:url" content="https://YOUR-USERNAME.github.io/itech-5/">
+<meta property="og:image" content="https://YOUR-USERNAME.github.io/itech-5/og-image.jpg">
+<meta property="og:image:secure_url" content="https://YOUR-USERNAME.github.io/itech-5/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="iTech turns five — Today, Fri 27 Nov, 3:00 PM EAT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f172a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a release party — loud, warm, a bit nerdy.
+   IDEA: the club ships "v5.0"; the page is the launch-night poster with a live countdown.
+   PICTURE: a huge coral 5 under falling confetti, countdown numerals beneath it.
+   COLOUR and TYPE: club slate #0f172a dominant, coral #ff6b57 accent, butter #ffd166 support; Unbounded + Inter.
+   LAYOUT: full-width bands, hero poster, changelog, communities, moments, launch reveal. */
+:root{color-scheme:dark;--bg:#0f172a;--bg2:#16213b;--card:#1b2846;--ink:#f8fafc;--mute:#a9b6cc;--coral:#ff6b57;--butter:#ffd166;--sky:#7dd3fc;--line:#2a3a5e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,.num{font-family:Unbounded,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4.2vw,46px);font-weight:800}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.lead{color:var(--mute);max-width:60ch;font-size:17px;margin:14px 0 0}
+/* nav */
+nav{position:sticky;top:12px;z-index:20;margin:12px auto 0;width:min(1100px,calc(100% - 24px));display:flex;align-items:center;gap:10px;padding:8px 8px 8px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(15,23,42,.82);backdrop-filter:blur(10px)}
+.logo{font:800 17px Unbounded,sans-serif;text-decoration:none;white-space:nowrap}.logo b{color:var(--coral)}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;color:var(--mute);font-weight:500;font-size:14px;padding:10px 12px;border-radius:999px}
+.links a:hover{color:var(--ink);background:var(--card)}
+@media(max-width:720px){.links{display:none}nav .btn{margin-left:auto}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:0;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.hot{background:var(--coral);color:#1a0d0a}.btn.soft{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.wa{background:#25d366;color:#05230f}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 70px);display:grid;place-items:center;text-align:center;padding:40px max(5vw,18px) 64px;isolation:isolate}
+#confetti{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.five{font:900 clamp(180px,34vw,380px)/.82 Unbounded,sans-serif;color:var(--coral);text-shadow:0 18px 0 #b8402f,0 30px 60px rgba(255,107,87,.35);margin:0 0 10px;user-select:none}
+.kicker{color:var(--sky);font-weight:600;margin:0 0 10px}
+.hero h1{font-size:clamp(34px,6vw,64px);font-weight:900}
+.hero h1 span{color:var(--butter)}
+.when{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:18px 0 0;color:var(--mute);font-size:17px}
+.when b{color:var(--ink)}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,16px);width:min(680px,100%);margin:30px auto 0}
+.unit{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 6px 14px;box-shadow:0 8px 0 #0a1122}
+.unit .num{display:block;font-size:clamp(34px,7vw,64px);font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.unit small{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+.local{color:var(--mute);font-size:14px;margin:14px 0 0;min-height:1.4em}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.live{display:none;margin-top:28px}
+.is-live .count,.is-live .local{display:none}.is-live .live{display:block}
+.live h2{color:var(--butter);font-size:clamp(30px,5vw,52px)}
+.live p{color:var(--mute);margin:10px 0 0}
+/* stats strip */
+.strip{background:var(--butter);color:#1b1405;padding:26px max(5vw,18px)}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
+.strip .num{font-size:clamp(34px,6vw,56px);font-weight:900}
+.strip p{margin:4px 0 0;font-weight:600}
+/* changelog */
+.log{list-style:none;margin:40px 0 0;padding:0;position:relative}
+.log:before{content:"";position:absolute;left:23px;top:8px;bottom:8px;width:3px;background:linear-gradient(var(--coral),var(--sky));border-radius:3px}
+.log li{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:0 0 30px}
+.dot{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:3px solid var(--coral);font:800 12px Unbounded,sans-serif;z-index:1}
+.log li.now .dot{background:var(--coral);color:#1a0d0a;box-shadow:0 0 0 8px rgba(255,107,87,.2)}
+.ver{font:700 14px Inter;color:var(--sky);margin:2px 0 4px}
+.log h3{font-size:clamp(19px,2.4vw,24px);font-weight:700}
+.log p{margin:6px 0 0;color:var(--mute);max-width:62ch}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+/* communities */
+.alt{background:var(--bg2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:36px}
+.com{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;transition:transform .2s,border-color .2s}
+.com:hover{transform:translateY(-4px);border-color:var(--c)}
+.com .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--c);color:#0f172a;font:800 15px Unbounded,sans-serif}
+.com h3{font-size:20px;margin:18px 0 6px;font-weight:700}
+.com p{margin:0;color:var(--mute)}
+.com code{display:block;margin-top:14px;font:13px/1.5 ui-monospace,Menlo,monospace;color:var(--c);overflow-wrap:anywhere}
+/* moments */
+.albums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:36px}
+.album{display:block;text-decoration:none;background:var(--card);border-radius:24px;overflow:hidden;border:1px solid var(--line);transition:transform .2s}
+.album:hover{transform:translateY(-4px) rotate(-.4deg)}
+.ph{aspect-ratio:1200/630;position:relative;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph span{font:800 clamp(22px,3vw,30px) Unbounded,sans-serif;color:#0f172a;padding:0 18px;text-align:center}
+.album div.t{padding:16px 20px 20px}
+.album h3{font-size:18px;font-weight:700}
+.album p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.album .go{color:var(--coral);font-weight:600;font-size:15px;margin-top:10px;display:block}
+/* launch */
+.launch .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.launch .wrap{grid-template-columns:1fr}}
+.browser{background:#0b1222;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#141e36}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ff6b57}.bar i+i{background:#ffd166}.bar i+i+i{background:#a7f3d0}
+.url{flex:1;margin-left:8px;background:#0b1222;border-radius:999px;padding:6px 14px;font:13px ui-monospace,monospace;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.term{padding:22px;font:14px/1.8 ui-monospace,Menlo,monospace;color:#cbd5e1;min-height:250px}
+.term .ok{color:#a7f3d0}.term .hi{color:var(--butter)}
+.lock{display:flex;align-items:center;gap:10px;margin-top:14px;color:var(--mute);font-size:15px}
+.cursor{display:inline-block;width:9px;height:17px;background:var(--coral);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+footer{border-top:1px solid var(--line);padding:32px max(5vw,18px);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cursor{animation:none}.com,.album{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <a class="logo" href="#top">iTech<b>.</b>5</a>
+  <div class="links"><a href="#story">Our story</a><a href="#communities">Communities</a><a href="#moments">Moments</a><a href="#launch">New website</a></div>
+  <a class="btn hot" href="#" id="calTop" target="_blank" rel="noopener">Add to calendar</a>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div>
+    <p class="five" aria-hidden="true">5</p>
+    <p class="kicker">Zetech University iTech Club · 5th anniversary</p>
+    <h1>Five years of building. <span>Let's party.</span></h1>
+    <p class="when"><span><b>Today · Friday 27 November 2026</b></span><span>·</span><span><b>3:00 PM</b> East Africa Time</span><span>·</span><span>Zetech University</span></p>
+    <div class="count" role="timer" aria-live="off" aria-label="Countdown to the anniversary">
+      <div class="unit"><span class="num" id="d">00</span><small>days</small></div>
+      <div class="unit"><span class="num" id="h">00</span><small>hours</small></div>
+      <div class="unit"><span class="num" id="m">00</span><small>minutes</small></div>
+      <div class="unit"><span class="num" id="s">00</span><small>seconds</small></div>
+    </div>
+    <p class="local" id="local"></p>
+    <div class="live" role="status">
+      <h2>We're live. Happy 5th, iTech!</h2>
+      <p>The celebration has started and our new home is open.</p>
+    </div>
+    <div class="cta">
+      <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+      <a class="btn soft" id="cal" href="#" target="_blank" rel="noopener">Add to Google Calendar</a>
+      <a class="btn soft" href="#launch">See what's launching</a>
+    </div>
+  </div>
+</header>
+
+<section class="strip" aria-label="iTech in numbers">
+  <div class="wrap">
+    <div><span class="num">5</span><p>years together</p></div>
+    <div><span class="num">6</span><p>tech communities</p></div>
+    <div><span class="num">1</span><p>brand-new website</p></div>
+  </div>
+</section>
+
+<section class="band" id="story">
+  <div class="wrap">
+    <h2>The changelog</h2>
+    <p class="lead">Every club ships in versions. Here's how iTech got from v1.0 to the release we're celebrating.</p>
+    <ol class="log" id="log"></ol>
+    <p class="note">Founding year worked out from the 5th anniversary; add the club's real early milestones in the <code>MILESTONES</code> list.</p>
+  </div>
+</section>
+
+<section class="band alt" id="communities">
+  <div class="wrap">
+    <h2>Six communities, one club</h2>
+    <p class="lead">Pick a stack, find your people. Workshops, hackathons, projects and mentorship in every track.</p>
+    <div class="grid" id="coms"></div>
+  </div>
+</section>
+
+<section class="band" id="moments">
+  <div class="wrap">
+    <h2>Moments worth replaying</h2>
+    <p class="lead">Open an album to see every photo, and bring your own to add to the next one.</p>
+    <div class="albums" id="albums"></div>
+  </div>
+</section>
+
+<section class="band alt launch" id="launch">
+  <div class="wrap">
+    <div>
+      <h2>Our new home ships at 3 PM.</h2>
+      <p class="lead">Alongside the anniversary, iTech is launching <b>itechcommunity.com</b>: events, communities, projects and ways to join, all in one place.</p>
+      <div class="cta" style="justify-content:flex-start">
+        <a class="btn hot" id="visit" href="https://itechcommunity.com/" target="_blank" rel="noopener">Unlocks at 3:00 PM</a>
+      </div>
+      <p class="lock" id="lockNote">The button goes live the moment the countdown hits zero.</p>
+    </div>
+    <div class="browser" aria-label="Website launch console">
+      <div class="bar"><i></i><i></i><i></i><span class="url">https://itechcommunity.com</span></div>
+      <div class="term" id="term" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© iTech Club, Zetech University · Est. 2021 · Here's to the next five.</span>
+    <a href="https://itechcommunity.com/" target="_blank" rel="noopener">itechcommunity.com</a>
+  </div>
+</footer>
+
+<script>
+{
+  /* ===== EDIT THESE ===== */
+  const EVENT = new Date('2026-11-27T15:00:00+03:00');   // 3:00 PM Kenya time (EAT, UTC+3)
+  const EVENT_END = new Date('2026-11-27T19:00:00+03:00');
+  const SITE_URL = 'https://YOUR-USERNAME.github.io/itech-5/';       // where this page is hosted (also update the og: tags in <head>)
+  const VENUE = 'Zetech University, Ruiru';
+
+  const MILESTONES = [
+    {v:'v1.0', when:'2021', t:'iTech Club is founded', d:'A handful of Zetech students start meeting to build things together. The first commit.'},
+    {v:'v3.x', when:'7–8 Feb 2025', t:'Hack & Play', d:'Two days of hacking, gaming and shipping ideas, and one of our most-shared albums.'},
+    {v:'v4.0', when:'28 Nov 2025', t:'Four years strong', d:'The 4th anniversary celebration, with members, alumni and friends of the club.'},
+    {v:'v4.5', when:'26 Jun 2026', t:'AWS Cloud Club awareness', d:'Opening the door to cloud computing, AWS certifications and industry-ready skills.'},
+    {v:'v5.0', when:'27 Nov 2026', t:'Five years + a brand-new website', d:'Today. We celebrate five years and ship itechcommunity.com.', now:true}
+  ];
+  const COMS = [
+    {k:'</>', n:'Web Development', c:'#7dd3fc', d:'From first HTML page to full-stack apps people actually use.', s:'npm create vite@latest itech'},
+    {k:'AI', n:'Artificial Intelligence', c:'#f9a8d4', d:'Models, prompts and ML projects that solve real problems.', s:'model.fit(ideas, epochs=5)'},
+    {k:'#', n:'Cybersecurity', c:'#a7f3d0', d:'CTFs, secure coding and learning to think like a defender.', s:'nmap -sV --script=fun itech'},
+    {k:'▢', n:'Mobile', c:'#ffd166', d:'Android, iOS and cross-platform apps built for Kenyan users.', s:'flutter run --release'},
+    {k:'Σ', n:'Data Science', c:'#c4b5fd', d:'Turning messy data into stories, dashboards and decisions.', s:"df.groupby('year').party()"},
+    {k:'☁', n:'Cloud', c:'#fdba74', d:'Deploy, scale and get certified on the cloud.', s:'aws deploy --to production'}
+  ];
+  const ALBUMS = [
+    {t:'Itech Anniversary', d:'28 Nov 2025 · last year\'s celebration', a:'#ff6b57', b:'#ffd166', url:'https://photos.google.com/share/AF1QipP1QBHKArwnHTxRRwc1roQrgiyzvkbHY3DtZ5JT_xChf05UlQj-iGKnIGg6lMwMeQ?key=N014ODh1MVAtT2tfRkxGaVpfUUQyc1JKbktvaENn', img:'https://lh3.googleusercontent.com/pw/AP1GczMSRj_F2XNtF7tfQsZIVNyfJPVcT9SEKtOkrirqmQbPDQFB1GkZIp9BRJScl6ZHzSHan5-A8DgtGFWx1fnIHGrFWETl1XxGOtMGii28TAGpOo_xS3Gj=w1200-h630-p-k'},
+    {t:'Hack & Play', d:'7–8 Feb 2025 · hackathon weekend', a:'#7dd3fc', b:'#a7f3d0', url:'https://photos.google.com/share/AF1QipMkVVLn43TkoknPVFSsD09B_Nutsh7sAHLE6QONlnK5P5tAl8o8XrJeIhMI0bwPuw?key=V0Jhd1diekV3bEdnN0o0VWx3LUFCa1NmbG5PMzZn', img:'https://lh3.googleusercontent.com/pw/AP1GczMYnGvvqhjA7XUjoMBQ4Z_-vOk0y57UuZ0d7IEMDDPgoJX21pdDOc2EoCAjILJ3vDj21XjNG4aV2Zsroin4hMcDGMq6IM2uym5W9AZToRukOBoiZW8=w1200-h630-p-k'},
+    {t:'iTech AWS Club Awareness', d:'26 Jun 2026 · cloud kickoff', a:'#fdba74', b:'#f9a8d4', url:'https://photos.google.com/share/AF1QipNufainB241XFE2GyRxjqHaw4IfYDz2Mj6aqO3E4NQVmBeu7mxC43EWTZwkVdPt2w?key=Zmxvb3hRTEJYV0NGdDdHemE1dEloc1lLbkVxTURR', img:'https://lh3.googleusercontent.com/pw/AP1GczMYnE_qHIxZ-5eSjrBovLDyPhQazLSuglWZ_TwjLI6L4GqWwFIYj-uKUFhOnq3JLwqajEHRRzCHMjF9UE8-VtD6SoP944yWcfamsJY33dYPocbpt5o=w1200-h630-p-k'}
+  ];
+  /* ====================== */
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const $ = id => document.getElementById(id);
+
+  $('log').innerHTML = MILESTONES.map(m => `<li class="${m.now?'now':''}"><span class="dot">${esc(m.v.replace('v','').split('.')[0])}</span><div><p class="ver">${esc(m.v)} · ${esc(m.when)}</p><h3>${esc(m.t)}</h3><p>${esc(m.d)}</p></div></li>`).join('');
+  $('coms').innerHTML = COMS.map(c => `<article class="com" style="--c:${c.c}"><div class="ic">${esc(c.k)}</div><h3>${esc(c.n)}</h3><p>${esc(c.d)}</p><code>$ ${esc(c.s)}</code></article>`).join('');
+  $('albums').innerHTML = ALBUMS.map(a => `<a class="album" href="${esc(a.url)}" target="_blank" rel="noopener"><div class="ph" style="--a:${a.a};--b:${a.b}"><span>${esc(a.t)}</span><img src="${esc(a.img)}" alt="${esc(a.t)} album cover" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><div class="t"><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p><span class="go">Open album →</span></div></a>`).join('');
+
+  // share + calendar
+  const pageUrl = /^https?:/.test(location.href) && !/claude\.ai|claudeusercontent/.test(location.host) ? location.href.split('#')[0] : SITE_URL;
+  const msg = `🎉 iTech turns FIVE! Join the Zetech University iTech Club 5th anniversary + new website launch — today, Friday 27 Nov, 3:00 PM EAT. Countdown 👉 ${pageUrl}`;
+  $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+  const g = d => d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const cal = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('iTech Club 5th Anniversary + Website Launch') + '&dates=' + g(EVENT) + '/' + g(EVENT_END) + '&ctz=Africa/Nairobi&location=' + encodeURIComponent(VENUE) + '&details=' + encodeURIComponent('Celebrating 5 years of iTech Club and launching itechcommunity.com. ' + pageUrl);
+  $('cal').href = cal; $('calTop').href = cal;
+
+  // visitor's own time, if not in Kenya
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (tz && tz !== 'Africa/Nairobi' && new Date().getTimezoneOffset() !== -180) {
+      $('local').textContent = 'That\'s ' + EVENT.toLocaleString([], {weekday:'short', day:'numeric', month:'short', hour:'numeric', minute:'2-digit'}) + ' where you are.';
+    }
+  } catch (e) {}
+
+  // confetti
+  const cv = $('confetti'), ctx = cv.getContext('2d');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const COLS = ['#ff6b57','#ffd166','#7dd3fc','#a7f3d0','#f9a8d4','#c4b5fd'];
+  let bits = [], W = 0, H = 0, raf = 0;
+  const size = () => { const r = devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W*r; cv.height = H*r; ctx.setTransform(r,0,0,r,0,0); };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  const add = (n, burst) => { for (let i = 0; i < n; i++) bits.push({x: burst ? W/2 : Math.random()*W, y: burst ? H*0.45 : -20 - Math.random()*H, vx: burst ? (Math.random()-.5)*16 : (Math.random()-.5)*.6, vy: burst ? -Math.random()*14-4 : Math.random()*1.2+.6, w: Math.random()*8+5, h: Math.random()*5+3, r: Math.random()*6, vr: (Math.random()-.5)*.2, c: COLS[i % COLS.length], burst}); };
+  const tick = () => {
+    ctx.clearRect(0,0,W,H);
+    bits = bits.filter(b => b.y < H + 30);
+    for (const b of bits) {
+      if (b.burst) { b.vy += .35; b.vx *= .985; }
+      b.x += b.vx; b.y += b.vy; b.r += b.vr;
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r); ctx.fillStyle = b.c; ctx.globalAlpha = .85; ctx.fillRect(-b.w/2, -b.h/2, b.w, b.h); ctx.restore();
+    }
+    if (bits.filter(b => !b.burst).length < 70) add(2, false);
+    raf = requestAnimationFrame(tick);
+  };
+  if (!calm) { size(); add(70, false); tick(); }
+
+  // launch console
+  const term = $('term');
+  const LINES_WAIT = ['<span class="hi">$</span> git tag v5.0', '<span class="hi">$</span> npm run build', '<span class="ok">✔</span> build complete · 5 years bundled', '<span class="hi">$</span> deploy itechcommunity.com --at "15:00 EAT"', 'waiting for countdown… <span class="cursor"></span>'];
+  const LINES_LIVE = ['<span class="hi">$</span> deploy itechcommunity.com', '<span class="ok">✔</span> DNS ready', '<span class="ok">✔</span> uploaded the next five years', '<span class="ok">✔</span> <b>LIVE</b> → https://itechcommunity.com', '🎉 Happy 5th anniversary, iTech!'];
+  const show = lines => { term.innerHTML = lines.join('<br>'); };
+
+  let launched = false;
+  const goLive = (fromNow) => {
+    if (launched) return; launched = true;
+    document.body.classList.add('is-live');
+    $('visit').textContent = 'Visit itechcommunity.com →';
+    $('lockNote').textContent = 'The new website is live. Go explore.';
+    if (fromNow && !calm) {
+      let i = 0; term.innerHTML = '';
+      const step = () => { if (i < LINES_LIVE.length) { term.innerHTML += (i ? '<br>' : '') + LINES_LIVE[i++]; setTimeout(step, 550); } };
+      step(); add(260, true);
+    } else show(LINES_LIVE);
+  };
+  $('visit').addEventListener('click', e => { if (!launched) e.preventDefault(); });
+
+  // countdown
+  const pad = n => String(n).padStart(2, '0');
+  let wasPending = Date.now() < EVENT.getTime();
+  const update = () => {
+    const ms = EVENT.getTime() - Date.now();
+    if (ms <= 0) { goLive(wasPending); return false; }
+    const s = Math.floor(ms / 1000);
+    $('d').textContent = pad(Math.floor(s / 86400)); $('h').textContent = pad(Math.floor(s % 86400 / 3600));
+    $('m').textContent = pad(Math.floor(s % 3600 / 60)); $('s').textContent = pad(s % 60);
+    return true;
+  };
+  show(LINES_WAIT);
+  if (update()) { const timer = setInterval(() => { if (!update()) clearInterval(timer); }, 1000); } else goLive(false);
+
+  // presenter trigger: press Shift+L on stage (or open the page with #launch-now)
+  document.addEventListener('keydown', e => { if (e.shiftKey && e.key.toLowerCase() === 'l') goLive(true); });
+  if (location.hash === '#launch-now') goLive(true);
+}
+</script>
+</body>
+</html>
