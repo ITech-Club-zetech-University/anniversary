@@ -30,10 +30,10 @@ The whole page is themed as **"iTech OS v5.0"**: a dev environment shipping a re
 
 | Section | What it does |
 | --- | --- |
-| **Hero** | Big coral "5" with a shimmering binary "5" behind it. Live countdown to **Fri 27 Nov 2026, 3:00 PM EAT**, an `uptime` readout since 2021, and the visitor's local time if they're outside Kenya. Buttons to share on WhatsApp and add the event to Google Calendar. |
+| **Hero** | Big coral "5" with a shimmering binary "5" behind it. Live countdown to **Fri 27 Nov 2026, 3:00 PM EAT**, an `uptime` readout since 2021 and the visitor's local time if they're outside Kenya. Buttons to share on WhatsApp and add the event to Google Calendar. |
 | **`stat --club`** | Counters that count up as you scroll: years, communities, photos in the archive (counted automatically) and websites launched. |
 | **Changelog** (`story.git`) | The club's history as a `git log --graph`, with commit hashes, version tags, an alumni branch merge and joke diffstats. Click a commit to open it. Real milestones show a strip of photos from the matching album. The dimmer commits are jokes. |
-| **Communities** | The six tracks: Web, AI, Cybersecurity, Mobile, Data Science and Cloud. Hover a card to "type" its command, and click to copy it. |
+| **Communities** | The six tracks: Web, AI, Cybersecurity, Mobile, Data Science and Cloud. Hover a card to "type" its command and click to copy it. |
 | **Moments** (gallery) | A scrolling filmstrip, album cards and a photo grid with **all 202 photos** from our three Google Photos albums. Filter by album, shuffle and load more. Clicking a photo opens a **full-size viewer on the page** with arrow keys, swipe, a counter, a download link and an "open album" link. |
 | **Arcade** (`arcade.exe`) | Four small original games, with a live "T-minus" banner. Best scores are saved on each visitor's device. |
 | **Launch** (`deploy.sh`) | A fake terminal that "deploys" itechcommunity.com. The **Visit** button stays locked until the countdown hits zero, then everything flips to *live* with a burst of confetti. |
@@ -44,10 +44,10 @@ The whole page is themed as **"iTech OS v5.0"**: a dev environment shipping a re
 | --- | --- | --- |
 | 🐛 **Bug Squash** | Bugs pop up on lines of code. Squash them fast, but squashing a ✨ feature costs points. 30 seconds, with a combo multiplier. | points |
 | ⌨️ **Type Sprint** | Type three real one-liners (`git commit -m "ship it"`…). Mistakes turn red. Pasting is blocked. | words per minute |
-| 🔢 **Bit Flip** | Flip 8 bits until the binary equals the target. The clock gets shorter each level, and every third level is in hex. Keys `1`–`8` flip bits. | levels |
+| 🔢 **Bit Flip** | Flip 8 bits until the binary equals the target. The clock gets shorter each level and every third level is in hex. Keys `1`–`8` flip bits. | levels |
 | 🧱 **Stack Overflow** | Drop tech-stack layers (HTML → CSS → … → Kubernetes) on top of each other. Overhang gets sliced off. | layers |
 
-All four work with a **mouse, touch screen or keyboard**, and each has a *share score on WhatsApp* button.
+All four work with a **mouse, touch screen or keyboard** and each has a *share score on WhatsApp* button.
 
 ---
 
@@ -96,7 +96,7 @@ The only outside things the page loads are:
    **https://itech-club-zetech-university.github.io/anniversary/**
 6. Every push to `main` redeploys automatically. Progress shows under the repo's **Actions** tab ("pages build and deployment").
 
-> **Custom domain (optional):** to serve the page from something like `five.itechcommunity.com`, add the domain in **Settings → Pages → Custom domain**. Then add a `CNAME` DNS record pointing to `itech-club-zetech-university.github.io`, and tick **Enforce HTTPS**. Update `SITE_URL` and the `og:` tags to match (see the checklist below).
+> **Custom domain (optional):** to serve the page from something like `five.itechcommunity.com`, add the domain in **Settings → Pages → Custom domain**. Then add a `CNAME` DNS record pointing to `itech-club-zetech-university.github.io` and tick **Enforce HTTPS**. Update `SITE_URL` and the `og:` tags to match (see the checklist below).
 
 ---
 
@@ -124,7 +124,7 @@ GitHub Pages is **static hosting**: it serves files and runs no server code. Eve
 | --- | --- | --- |
 | **High scores are per device** | There's no shared leaderboard, because Pages can't store data. Each visitor sees their own best. | Players can screenshot or use the WhatsApp *share score* button. A shared leaderboard would need a backend (e.g. Firebase or Supabase). |
 | **Photos are a snapshot** | Photos added to an album later won't appear until `photos.js` is regenerated. | Re-run `tools/fetch-albums.sh` and push. |
-| **Photos depend on the albums staying shared** | If an album's share link is turned off or deleted, its images stop loading. | Keep the albums shared. Missing photos are hidden automatically, and the album cards still link to Google Photos. |
+| **Photos depend on the albums staying shared** | If an album's share link is turned off or deleted, its images stop loading. | Keep the albums shared. Missing photos are hidden automatically and the album cards still link to Google Photos. |
 | **Videos show as still images** | Some album items are videos. The page shows their thumbnail. | The viewer's *open album* link plays them in Google Photos. |
 | **Countdown trusts the visitor's clock** | A phone with the wrong time will show the wrong countdown. | Nothing needed for most people. Presenters can force the launch (see below). |
 | **The launch lock is cosmetic** | The *Visit* button unlocking at 3 PM is a show for the audience, not security. The link is in the page source. | Fine for a celebration. Don't use it to hide anything secret. |
@@ -190,7 +190,7 @@ Use these to trigger the launch on stage exactly when you want:
 
 | Control | Effect |
 | --- | --- |
-| **`Shift + L`** | Launch now: confetti, the deploy console types out, and the *Visit* button unlocks. |
+| **`Shift + L`** | Launch now: confetti, the deploy console types out and the *Visit* button unlocks. |
 | Open the page with **`#launch-now`** at the end of the URL | Same as above, as soon as the page loads (good for the projector laptop). |
 | Terminal → **`sudo launch`** | Same, from the terminal. |
 
@@ -211,7 +211,7 @@ python -m http.server 8000
 
 ## Accessibility and performance
 
-- Keyboard friendly: every control can be reached with Tab. The photo viewer, terminal and games run in native dialogs that keep focus inside, and `Esc` closes them.
+- Keyboard friendly: every control can be reached with Tab. The photo viewer, terminal and games run in native dialogs that keep focus inside and `Esc` closes them.
 - Respects **reduced motion**: confetti, glitch effects, the filmstrip and the boot screen are turned off or toned down.
 - Photos use small 600px thumbnails and load only as you scroll. The full-size image loads only in the viewer.
 - `games.js` loads only the first time someone opens a game, so the first page load stays light.
@@ -223,7 +223,7 @@ python -m http.server 8000
 | Problem | Fix |
 | --- | --- |
 | Site shows **404** after enabling Pages | Wait 1–2 minutes and check the **Actions** tab. Make sure Pages is set to `main` and `/ (root)`. |
-| **No photos** in the gallery | Check that `photos.js` was pushed. Re-run `tools/fetch-albums.sh` in case links changed, and confirm the albums are still shared. |
+| **No photos** in the gallery | Check that `photos.js` was pushed. Re-run `tools/fetch-albums.sh` in case links changed and confirm the albums are still shared. |
 | WhatsApp preview shows the **wrong or no image** | The `og:` URLs must be absolute and correct (see checklist). Then share with `?v=2` to get around WhatsApp's cache. |
 | Copy button says **clipboard blocked** | The page must be served over HTTPS (GitHub Pages is), not opened from some in-app browsers. |
 | Countdown looks wrong for someone | Their device clock or timezone is off. |

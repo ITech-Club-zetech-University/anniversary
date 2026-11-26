@@ -9,7 +9,7 @@
 <link rel="artifact-thumbnail" href="og-image.jpg">
 <!-- ===== Link preview (WhatsApp, Telegram, X, LinkedIn) =====
      WhatsApp needs ABSOLUTE urls. Change SITE_URL below (and in the script) to where you host this. -->
-<meta name="description" content="Zetech University iTech Club turns 5! Join the 5th anniversary and the launch of our new website — today, Friday 27 Nov, 3:00 PM EAT.">
+<meta name="description" content="Zetech University iTech Club turns 5! Join the 5th anniversary and the launch of our new website today, Friday 27 Nov, 3:00 PM EAT.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="iTech Club · Zetech University">
 <meta property="og:title" content="iTech turns five 🎉 The countdown is on">
@@ -20,7 +20,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="iTech turns five — Today, Fri 27 Nov, 3:00 PM EAT">
+<meta property="og:image:alt" content="iTech turns five Today, Fri 27 Nov, 3:00 PM EAT">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f172a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +33,7 @@
 </script>
 <script src="photos.js" defer></script>
 <style>
-/* IDEA: "iTech OS v5.0 — release night". The page is a dev environment shipping a release:
+/* IDEA: "iTech OS v5.0 release night". The page is a dev environment shipping a release:
    file-path tabs, git log changelog, terminal, an arcade to kill time before the 3 PM deploy.
    COLOUR: club slate dominant, coral accent, butter support, launch-site blue #0066FF as the "system" colour.
    TYPE: Unbounded (display) · Inter (body) · JetBrains Mono (every label, number, tag, caption). */
@@ -383,7 +383,7 @@ dialog.win[open]{display:flex;flex-direction:column;animation:pop .18s ease-out}
         <li class="fun"><details><summary><span class="sha">c0ffee1</span><span class="msg"><span class="ty">fix:</span> resolve coffee machine dependency</span></summary>
           <div class="body"><p>Hackathons now 40% more caffeinated. Known issue: sleep() still not implemented.</p></div></details></li>
         <li class="tagd" data-album="hack"><details><summary><span class="sha">8ac4d3e</span><span class="refs"><span class="ref t">tag: v3.x</span></span><span class="msg"><span class="ty">feat:</span> Hack &amp; Play weekend</span><span class="date">7–8 Feb 2025</span></summary>
-          <div class="body"><h3>Hack &amp; Play</h3><p>Two days of hacking, gaming and shipping ideas, and one of our most-shared albums.</p><p class="diff"><span class="p">+48h of code</span> · <span class="m">-sleep</span></p></div></details></li>
+          <div class="body"><h3>Hack &amp; Play</h3><p>Two days of hacking, gaming and shipping ideas and one of our most-shared albums.</p><p class="diff"><span class="p">+48h of code</span> · <span class="m">-sleep</span></p></div></details></li>
         <li class="fun"><details><summary><span class="sha">6c0de5a</span><span class="msg"><span class="ty">chore:</span> spin up 6 communities</span></summary>
           <div class="body"><p>Web, AI, Cybersecurity, Mobile, Data Science and Cloud. Pick a stack, find your people.</p><button class="linkish" type="button" data-goto="communities">ls communities →</button></div></details></li>
         <li class="tagd"><details><summary><span class="sha">0000001</span><span class="refs"><span class="ref t">tag: v1.0</span></span><span class="msg"><span class="ty">init:</span> iTech Club is founded</span><span class="date">2021</span></summary>
@@ -407,7 +407,7 @@ dialog.win[open]{display:flex;flex-direction:column;animation:pop .18s ease-out}
   <div class="wrap">
     <p class="path">~/itech/moments/<b>*.jpg</b></p>
     <h2>Moments worth replaying</h2>
-    <p class="lead">Every album, right here. Click a photo to view it full-size, use <kbd>←</kbd> <kbd>→</kbd> or swipe to flip through, and share your own for the next one.</p>
+    <p class="lead">Every album, right here. Click a photo to view it full-size, use <kbd>←</kbd> <kbd>→</kbd> or swipe to flip through and share your own for the next one.</p>
     <div class="film" id="film" aria-label="Photo filmstrip"><div class="track" id="filmTrack"></div></div>
     <div class="albums" id="albums"></div>
     <div class="gbar" role="toolbar" aria-label="Gallery filters">
@@ -465,7 +465,7 @@ dialog.win[open]{display:flex;flex-direction:column;animation:pop .18s ease-out}
 </dialog>
 
 <dialog class="win cli" id="cli" aria-label="iTech terminal">
-  <div class="winbar"><i></i><i></i><i></i><span class="ttl">guest@itech: ~ — bash</span><button class="x" type="button" data-close aria-label="Close terminal">✕</button></div>
+  <div class="winbar"><i></i><i></i><i></i><span class="ttl">guest@itech: ~ bash</span><button class="x" type="button" data-close aria-label="Close terminal">✕</button></div>
   <div class="out" id="cliOut" role="log" aria-live="polite"></div>
   <form id="cliForm" autocomplete="off"><label for="cliIn">guest@itech:~$</label><input id="cliIn" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send"></form>
 </dialog>
@@ -523,7 +523,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- boot sequence (once per session) ---------- */
   const boot = $('boot');
   if (document.documentElement.classList.contains('booting')) {
-    const L = ['<span class="w">iTech OS v5.0</span> — release night build', '[ <span class="ok">OK</span> ] mounting /memories (2021 → 2026)', '[ <span class="ok">OK</span> ] loading 6 communities', '[ <span class="ok">OK</span> ] indexing photo archive', '[ <span class="ok">OK</span> ] warming up the arcade', '[ <span class="w">..</span> ] scheduling deploy for <b>15:00 EAT</b>', '', '<b>welcome, guest.</b>'];
+    const L = ['<span class="w">iTech OS v5.0</span> release night build', '[ <span class="ok">OK</span> ] mounting /memories (2021 → 2026)', '[ <span class="ok">OK</span> ] loading 6 communities', '[ <span class="ok">OK</span> ] indexing photo archive', '[ <span class="ok">OK</span> ] warming up the arcade', '[ <span class="w">..</span> ] scheduling deploy for <b>15:00 EAT</b>', '', '<b>welcome, guest.</b>'];
     let i = 0, tm;
     const end = () => { clearTimeout(tm); boot.classList.add('done'); try { sessionStorage.setItem('itech5.booted', '1'); } catch (e) {} setTimeout(() => document.documentElement.classList.remove('booting'), 380); removeEventListener('keydown', end); boot.removeEventListener('click', end); };
     const step = () => { if (i < L.length) { $('bootLog').innerHTML += (i ? '\n' : '') + L[i++]; tm = setTimeout(step, 130); } else tm = setTimeout(end, 450); };
@@ -661,7 +661,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- share + calendar ---------- */
   const pageUrl = /^https?:/.test(location.href) && !/claude\.ai|claudeusercontent|localhost|127\.0\.0\.1/.test(location.host) ? location.href.split('#')[0] : SITE_URL;
-  const msg = `🎉 iTech turns FIVE! Join the Zetech University iTech Club 5th anniversary + new website launch — today, Friday 27 Nov, 3:00 PM EAT. Countdown 👉 ${pageUrl}`;
+  const msg = `🎉 iTech turns FIVE! Join the Zetech University iTech Club 5th anniversary + new website launch today, Friday 27 Nov, 3:00 PM EAT. Countdown 👉 ${pageUrl}`;
   $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
   const g = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   const cal = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('iTech Club 5th Anniversary + Website Launch') + '&dates=' + g(EVENT) + '/' + g(EVENT_END) + '&ctz=Africa/Nairobi&location=' + encodeURIComponent(VENUE) + '&details=' + encodeURIComponent('Celebrating 5 years of iTech Club and launching itechcommunity.com. ' + pageUrl);
@@ -731,7 +731,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- hero 5: glitch + confetti + achievement ---------- */
   const five = $('five'); let fiveClicks = 0;
-  // glitch at most once per 1.2s, and never restart it mid-animation (that was the flicker)
+  // glitch at most once per 1.2s and never restart it mid-animation (that was the flicker)
   let lastGlitch = 0;
   const glitch = () => {
     const now = performance.now();

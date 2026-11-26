@@ -252,7 +252,7 @@
   window.ITECH_GAMES = {
     open(id, a) {
       api = a; if (!GAMES[id]) return;
-      api.title.textContent = `~/arcade/${id}.exe — ${meta(id).n}`;
+      api.title.textContent = `~/arcade/${id}.exe ${meta(id).n}`;
       if (!api.dialog.open) api.dialog.showModal();
       intro(id);
     },
