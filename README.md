@@ -2,7 +2,7 @@
 
 The countdown and celebration page for the **Zetech University iTech Club 5th anniversary** and the launch of [itechcommunity.com](https://itechcommunity.com).
 
-The whole page is themed as **"iTech OS v5.0"**: a dev environment shipping a release. It has a live countdown, a `git log` changelog, a photo gallery built from our Google Photos albums, a terminal and a small arcade of games to play while you wait for the 5:40 PM launch.
+The whole page is themed as **"iTech OS v5.0"**: a dev environment shipping a release. It has a live countdown, a `git log` changelog, a photo gallery built from our Google Photos albums, a terminal and a small arcade of games to play while you wait for the 6:10 PM launch.
 
 > **Live site:** https://itech-club-zetech-university.github.io/anniversary/
 > (once GitHub Pages is switched on; see [Deploying to GitHub Pages](#deploying-to-github-pages))
@@ -30,7 +30,7 @@ The whole page is themed as **"iTech OS v5.0"**: a dev environment shipping a re
 
 | Section | What it does |
 | --- | --- |
-| **Hero** | Big coral "5" with a shimmering binary "5" behind it. Live countdown to **Fri 27 Nov 2026, 5:40 PM EAT**, an `uptime` readout since 2021 and the visitor's local time if they're outside Kenya. Buttons to share on WhatsApp and add the event to Google Calendar. |
+| **Hero** | Big coral "5" with a shimmering binary "5" behind it. Live countdown to **Fri 27 Nov 2026, 6:10 PM EAT**, an `uptime` readout since 2021 and the visitor's local time if they're outside Kenya. Buttons to share on WhatsApp and add the event to Google Calendar. |
 | **`stat --club`** | Counters that count up as you scroll: years, communities, photos in the archive (counted automatically) and websites launched. |
 | **Changelog** (`story.git`) | The club's history as a `git log --graph`, with commit hashes, version tags, an alumni branch merge and joke diffstats. Click a commit to open it. Real milestones show a strip of photos from the matching album. The dimmer commits are jokes. |
 | **Communities** | The six tracks: Web, AI, Cybersecurity, Mobile, Data Science and Cloud. Hover a card to "type" its command and click to copy it. |
@@ -108,7 +108,7 @@ GitHub Pages is **static hosting**: it serves files and runs no server code. Eve
 
 | Feature | Why it works |
 | --- | --- |
-| Countdown, uptime, auto "go live" at 5:40 PM | Uses the visitor's own clock against a fixed time (`+03:00`), so it's correct in any timezone. |
+| Countdown, uptime, auto "go live" at 6:10 PM | Uses the visitor's own clock against a fixed time (`+03:00`), so it's correct in any timezone. |
 | Photo gallery, filmstrip and full-size viewer | Image links are saved in `photos.js` and the images load straight from Google's image servers. No Google API or login needed. |
 | Arcade games and high scores | Pure JavaScript. Scores are saved in the browser's `localStorage`. |
 | Terminal, Konami code, confetti, Matrix mode | Pure JavaScript. |
@@ -127,7 +127,7 @@ GitHub Pages is **static hosting**: it serves files and runs no server code. Eve
 | **Photos depend on the albums staying shared** | If an album's share link is turned off or deleted, its images stop loading. | Keep the albums shared. Missing photos are hidden automatically and the album cards still link to Google Photos. |
 | **Videos show as still images** | Some album items are videos. The page shows their thumbnail. | The viewer's *open album* link plays them in Google Photos. |
 | **Countdown trusts the visitor's clock** | A phone with the wrong time will show the wrong countdown. | Nothing needed for most people. Presenters can force the launch (see below). |
-| **The launch lock is cosmetic** | The *Visit* button unlocking at 5:40 PM is a show for the audience, not security. The link is in the page source. | Fine for a celebration. Don't use it to hide anything secret. |
+| **The launch lock is cosmetic** | The *Visit* button unlocking at 6:10 PM is a show for the audience, not security. The link is in the page source. | Fine for a celebration. Don't use it to hide anything secret. |
 
 ---
 
