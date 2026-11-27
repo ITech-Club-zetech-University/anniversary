@@ -9,18 +9,18 @@
 <link rel="artifact-thumbnail" href="og-image.jpg">
 <!-- ===== Link preview (WhatsApp, Telegram, X, LinkedIn) =====
      WhatsApp needs ABSOLUTE urls. Change SITE_URL below (and in the script) to where you host this. -->
-<meta name="description" content="Zetech University iTech Club turns 5! Join the 5th anniversary and the launch of our new website today, Friday 27 Nov, 3:00 PM EAT.">
+<meta name="description" content="Zetech University iTech Club turns 5! Join the 5th anniversary and the launch of our new website today, Friday 27 Nov, 5:40 PM EAT.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="iTech Club · Zetech University">
 <meta property="og:title" content="iTech turns five 🎉 The countdown is on">
-<meta property="og:description" content="5th anniversary + new website launch · Today, Fri 27 Nov, 3:00 PM EAT · Zetech University">
+<meta property="og:description" content="5th anniversary + new website launch · Today, Fri 27 Nov, 5:40 PM EAT · Zetech University">
 <meta property="og:url" content="https://YOUR-USERNAME.github.io/itech-5/">
 <meta property="og:image" content="https://YOUR-USERNAME.github.io/itech-5/og-image.jpg">
 <meta property="og:image:secure_url" content="https://YOUR-USERNAME.github.io/itech-5/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="iTech turns five Today, Fri 27 Nov, 3:00 PM EAT">
+<meta property="og:image:alt" content="iTech turns five Today, Fri 27 Nov, 5:40 PM EAT">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f172a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,7 @@
 <script src="photos.js" defer></script>
 <style>
 /* IDEA: "iTech OS v5.0 release night". The page is a dev environment shipping a release:
-   file-path tabs, git log changelog, terminal, an arcade to kill time before the 3 PM deploy.
+   file-path tabs, git log changelog, terminal, an arcade to kill time before the 5:40 PM deploy.
    COLOUR: club slate dominant, coral accent, butter support, launch-site blue #0066FF as the "system" colour.
    TYPE: Unbounded (display) · Inter (body) · JetBrains Mono (every label, number, tag, caption). */
 :root{color-scheme:dark;--bg:#0f172a;--bg2:#131d35;--card:#1a2644;--card2:#213052;--ink:#f8fafc;--mute:#a9b6cc;--dim:#6b7a99;--coral:#ff6b57;--coral2:#b8402f;--butter:#ffd166;--sky:#7dd3fc;--mint:#a7f3d0;--blue:#0066ff;--blue2:#6ea8ff;--line:#2a3a5e;--shadow:#050a16;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
@@ -330,7 +330,7 @@ dialog.win[open]{display:flex;flex-direction:column;animation:pop .18s ease-out}
     </div>
     <p class="kicker">// Zetech University iTech Club · 5th anniversary · release v5.0</p>
     <h1>Five years of building. <span>Let's party.</span></h1>
-    <p class="when"><span><b>Today · Friday 27 November 2026</b></span><span>·</span><span><b>3:00 PM</b> East Africa Time</span><span>·</span><span>Zetech University</span></p>
+    <p class="when"><span><b>Today · Friday 27 November 2026</b></span><span>·</span><span><b>5:40 PM</b> East Africa Time</span><span>·</span><span>Zetech University</span></p>
     <div class="count" role="timer" aria-live="off" aria-label="Countdown to the anniversary">
       <div class="unit"><span class="num" id="d">00</span><small>days</small></div>
       <div class="unit"><span class="num" id="h">00</span><small>hours</small></div>
@@ -424,7 +424,7 @@ dialog.win[open]{display:flex;flex-direction:column;animation:pop .18s ease-out}
   <div class="wrap">
     <p class="path">~/itech/<b>arcade.exe</b></p>
     <h2>Kill time, not bugs.</h2>
-    <p class="lead">Four tiny games for the wait before the 3 PM deploy. Mouse, touch or keyboard. Your best scores stay on this device, so challenge the person next to you.</p>
+    <p class="lead">Four tiny games for the wait before the 5:40 PM deploy. Mouse, touch or keyboard. Your best scores stay on this device, so challenge the person next to you.</p>
     <div class="tminus" id="tminus" role="status"></div>
     <div class="cabs" id="cabs"></div>
     <div class="hs"><div class="winbar"><i></i><i></i><i></i><span class="ttl">cat ~/.highscores</span></div><pre id="hs"></pre></div>
@@ -435,10 +435,10 @@ dialog.win[open]{display:flex;flex-direction:column;animation:pop .18s ease-out}
   <div class="wrap">
     <div>
       <p class="path">~/itech/<b>deploy.sh</b></p>
-      <h2>Our new home ships at 3 PM.</h2>
+      <h2>Our new home ships at 5:40 PM.</h2>
       <p class="lead">Alongside the anniversary, iTech is launching <b>itechcommunity.com</b>: events, communities, projects and ways to join, all in one place.</p>
       <div class="cta" style="justify-content:flex-start">
-        <a class="btn hot" id="visit" href="https://itechcommunity.com/" target="_blank" rel="noopener" aria-disabled="true">🔒 unlocks at 15:00</a>
+        <a class="btn hot" id="visit" href="https://itechcommunity.com/" target="_blank" rel="noopener" aria-disabled="true">🔒 unlocks at 17:40</a>
       </div>
       <p class="lock" id="lockNote">The button goes live the moment the countdown hits zero.</p>
     </div>
@@ -479,7 +479,7 @@ dialog.win[open]{display:flex;flex-direction:column;animation:pop .18s ease-out}
 document.documentElement.classList.add('js');
 document.addEventListener('DOMContentLoaded', () => {
   /* ===== EDIT THESE ===== */
-  const EVENT = new Date('2026-11-27T15:00:00+03:00');   // 3:00 PM Kenya time (EAT, UTC+3)
+  const EVENT = new Date('2026-11-27T17:40:00+03:00');   // 5:40 PM Kenya time (EAT, UTC+3)
   const EVENT_END = new Date('2026-11-27T19:00:00+03:00');
   const FOUNDED = new Date('2021-11-27T15:00:00+03:00'); // used for the "uptime" readout
   const SITE_URL = 'https://YOUR-USERNAME.github.io/itech-5/';       // where this page is hosted (also update the og: tags in <head>)
@@ -523,7 +523,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- boot sequence (once per session) ---------- */
   const boot = $('boot');
   if (document.documentElement.classList.contains('booting')) {
-    const L = ['<span class="w">iTech OS v5.0</span> release night build', '[ <span class="ok">OK</span> ] mounting /memories (2021 → 2026)', '[ <span class="ok">OK</span> ] loading 6 communities', '[ <span class="ok">OK</span> ] indexing photo archive', '[ <span class="ok">OK</span> ] warming up the arcade', '[ <span class="w">..</span> ] scheduling deploy for <b>15:00 EAT</b>', '', '<b>welcome, guest.</b>'];
+    const L = ['<span class="w">iTech OS v5.0</span> release night build', '[ <span class="ok">OK</span> ] mounting /memories (2021 → 2026)', '[ <span class="ok">OK</span> ] loading 6 communities', '[ <span class="ok">OK</span> ] indexing photo archive', '[ <span class="ok">OK</span> ] warming up the arcade', '[ <span class="w">..</span> ] scheduling deploy for <b>17:40 EAT</b>', '', '<b>welcome, guest.</b>'];
     let i = 0, tm;
     const end = () => { clearTimeout(tm); boot.classList.add('done'); try { sessionStorage.setItem('itech5.booted', '1'); } catch (e) {} setTimeout(() => document.documentElement.classList.remove('booting'), 380); removeEventListener('keydown', end); boot.removeEventListener('click', end); };
     const step = () => { if (i < L.length) { $('bootLog').innerHTML += (i ? '\n' : '') + L[i++]; tm = setTimeout(step, 130); } else tm = setTimeout(end, 450); };
@@ -661,7 +661,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- share + calendar ---------- */
   const pageUrl = /^https?:/.test(location.href) && !/claude\.ai|claudeusercontent|localhost|127\.0\.0\.1/.test(location.host) ? location.href.split('#')[0] : SITE_URL;
-  const msg = `🎉 iTech turns FIVE! Join the Zetech University iTech Club 5th anniversary + new website launch today, Friday 27 Nov, 3:00 PM EAT. Countdown 👉 ${pageUrl}`;
+  const msg = `🎉 iTech turns FIVE! Join the Zetech University iTech Club 5th anniversary + new website launch today, Friday 27 Nov, 5:40 PM EAT. Countdown 👉 ${pageUrl}`;
   $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
   const g = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   const cal = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('iTech Club 5th Anniversary + Website Launch') + '&dates=' + g(EVENT) + '/' + g(EVENT_END) + '&ctz=Africa/Nairobi&location=' + encodeURIComponent(VENUE) + '&details=' + encodeURIComponent('Celebrating 5 years of iTech Club and launching itechcommunity.com. ' + pageUrl);
@@ -751,7 +751,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- launch console ---------- */
   const term = $('term');
-  const LINES_WAIT = ['<span class="hi">$</span> git tag v5.0', '<span class="hi">$</span> npm run build', '<span class="ok">✔</span> build complete · 5 years bundled', '<span class="hi">$</span> deploy itechcommunity.com --at "15:00 EAT"', 'waiting for countdown… <span class="cursor"></span>'];
+  const LINES_WAIT = ['<span class="hi">$</span> git tag v5.0', '<span class="hi">$</span> npm run build', '<span class="ok">✔</span> build complete · 5 years bundled', '<span class="hi">$</span> deploy itechcommunity.com --at "17:40 EAT"', 'waiting for countdown… <span class="cursor"></span>'];
   const LINES_LIVE = ['<span class="hi">$</span> deploy itechcommunity.com', '<span class="ok">✔</span> DNS ready', '<span class="ok">✔</span> uploaded the next five years', '<span class="ok">✔</span> <b>LIVE</b> → https://itechcommunity.com', '🎉 Happy 5th anniversary, iTech!'];
   const show = lines => { term.innerHTML = lines.join('<br>'); };
 
@@ -769,7 +769,7 @@ document.addEventListener('DOMContentLoaded', () => {
       step();
     } else show(LINES_LIVE);
   };
-  $('visit').addEventListener('click', e => { if (!launched) { e.preventDefault(); toast('🔒 locked until 15:00 EAT. try the arcade?'); } });
+  $('visit').addEventListener('click', e => { if (!launched) { e.preventDefault(); toast('🔒 locked until 17:40 EAT. try the arcade?'); } });
 
   /* ---------- countdown + uptime + arcade banner ---------- */
   const fmtLeft = ms => { const s = Math.max(0, Math.floor(ms / 1000)); const d = Math.floor(s / 86400); return (d ? d + 'd ' : '') + pad(Math.floor(s % 86400 / 3600)) + ':' + pad(Math.floor(s % 3600 / 60)) + ':' + pad(s % 60); };
@@ -861,10 +861,10 @@ document.addEventListener('DOMContentLoaded', () => {
     cat:a => { if (a === 'story' || a === 'story.git') print([...document.querySelectorAll('#log summary')].map(s => `<span class="y">${esc(s.querySelector('.sha').textContent)}</span> ${esc(s.querySelector('.msg').textContent)}${s.querySelector('.date') ? ' <span class="d">(' + esc(s.querySelector('.date').textContent) + ')</span>' : ''}`).join('\n')); else print(`cat: ${esc(a || '')}: No such file. try <span class="c">cat story</span>`, 'r'); },
     open:a => { const [what, al] = (a || '').split(/\s+/); if (what !== 'photos') return print('usage: open photos [album]', 'r'); const f = ALBUMS.some(x => x.id === al) ? al : 'all'; cli.close(); showAlbum(f, true); },
     play:a => { if (!a) return print('usage: play ' + GAMES.map(gm => gm.id).join(' | ')); if (!GAMES.some(gm => gm.id === a)) return print(`play: '${esc(a)}' not found. try: ${GAMES.map(gm => gm.id).join(', ')}`, 'r'); cli.close(); openGame(a); },
-    countdown:() => { const ms = EVENT.getTime() - Date.now(); print(launched || ms <= 0 ? '🚀 already live → <span class="s">itechcommunity.com</span>' : `T-minus <span class="y">${fmtLeft(ms)}</span> until launch (15:00 EAT)`); },
+    countdown:() => { const ms = EVENT.getTime() - Date.now(); print(launched || ms <= 0 ? '🚀 already live → <span class="s">itechcommunity.com</span>' : `T-minus <span class="y">${fmtLeft(ms)}</span> until launch (17:40 EAT)`); },
     party:() => { print('🎉🎉🎉', 'y'); party(220); },
     matrix:() => print(setMatrix(!matrix) ? 'Wake up, iTech… <span class="d">(type matrix again to exit)</span>' : 'back to reality.', 'c'),
-    launch:() => { if (launched) return print('already deployed ✔', 'c'); if (Date.now() < EVENT.getTime()) return print('permission denied: deploy is locked until 15:00 EAT <span class="d">(presenters know the sudo)</span>', 'r'); goLive(true); },
+    launch:() => { if (launched) return print('already deployed ✔', 'c'); if (Date.now() < EVENT.getTime()) return print('permission denied: deploy is locked until 17:40 EAT <span class="d">(presenters know the sudo)</span>', 'r'); goLive(true); },
     sudo:a => {
       if (a === 'party') return CMDS.party();
       if (a === 'launch') { print('[sudo] password for guest: ********\n<span class="c">✔ deploying…</span>'); cli.close(); goLive(true); $('launch').scrollIntoView({behavior: calm ? 'auto' : 'smooth'}); return; }
